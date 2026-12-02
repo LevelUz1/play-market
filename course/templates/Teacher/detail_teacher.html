@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}
+    Detail Teacher
+{% endblock %}
+
+{% block content%}
+<h1>
+    Ustoz haqida to'liq ma'lumot:
+</h1>
+
+<h2>
+    ism: {{ teacher.first_name }}
+</h2>
+{{ teacher.last_name }}
+<h1>
+jinsi:  {{ teacher.jins }}
+</h1>
+<form action="{% url 'teachers' %}">
+    <button>
+        orqaga
+    </button>
+</form>
+
+{% endblock %}

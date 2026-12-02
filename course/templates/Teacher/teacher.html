@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}
+    Teacher
+{% endblock %}
+
+{% block content%}
+<h1>
+    Barcha o'qituvchilar royxati:
+</h1>
+<form>
+    <input type="search" name="search" value="{{ search }}" >
+    <button>
+        search
+    </button>
+</form>
+<ol>
+    {% for teacher in teachers %}
+        <li>
+            <a href="{% url 'detail_teacher' teacher.pk %}">
+                {{ teacher.first_name }}
+            </a>
+            {{ teacher.last_name }}
+            {{ teacher.jins }}
+        </li>
+    {% empty %}
+        <h4>
+            ma'lumot topilmadi !
+        </h4>
+    {% endfor %}
+</ol>
+{% endblock %}

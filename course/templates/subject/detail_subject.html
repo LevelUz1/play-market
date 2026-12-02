@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}
+    Detail Subject
+{% endblock %}
+
+{% block content%}
+<h1>
+    Fan haqida to'liq ma'lumot:
+</h1>
+
+<h2>
+    fan: {{ subject.subject }}
+</h2>
+{{ subject.student }}
+<h1>
+ball:  {{ subject.ball }}
+</h1>
+<form action="{% url 'subjects' %}">
+    <button>
+        orqaga
+    </button>
+</form>
+
+{% endblock %}
