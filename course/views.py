@@ -1,4 +1,3 @@
-
 from django.db.models import Q
 from django.shortcuts import render
 from django.views import View
@@ -33,9 +32,12 @@ class StudentView(View):
                 'search': search,
             }
         )
+
+
 class DetailStudentView(View):
     def get(self, request, pk):
         student = Student.objects.get(pk=pk)
+
         return render(
             request,
             'student/detail_student.html',
@@ -43,6 +45,7 @@ class DetailStudentView(View):
                 'student': student,
             }
         )
+
 
 class SubjectView(View):
     def get(self, request):
@@ -82,13 +85,22 @@ class DetailSubjectView(View):
 
 class TeacherView(View):
     def get(self, request):
-        teachers = Teacher.objects.all()
+        search = request.GET.get('search', '')
+
+        if search:
+            teachers = Teacher.objects.filter(
+                Q(first_name__icontains=search) |
+                Q(last_name__icontains=search)
+            )
+        else:
+            teachers = Teacher.objects.all()
 
         return render(
             request,
             'teacher/teacher.html',
             {
                 'teachers': teachers,
+                'search': search,
             }
         )
 

@@ -8,7 +8,7 @@
     Barcha o'qituvchilar royxati:
 </h1>
 <form>
-    <input type="search" name="search" value="{{ search }}" >
+    <input type="search" name="search" value="{{ request.GET.search }}" >
     <button>
         search
     </button>
@@ -23,9 +23,7 @@
             {{ teacher.jins }}
         </li>
     {% empty %}
-        <h4>
-            ma'lumot topilmadi !
-        </h4>
+        <h4>malumot topilmadi</h4>
     {% endfor %}
 </ol>
 {% endblock %}
