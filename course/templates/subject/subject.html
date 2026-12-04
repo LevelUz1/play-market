@@ -1,18 +1,22 @@
+
 {% extends 'base.html' %}
+
 {% block title %}
     Subject
 {% endblock %}
 
-{% block content%}
+{% block content %}
 <h1>
     Barcha Fanlar royxati:
 </h1>
-<form>
-    <input type="search" name="search" value="{{ search }}" >
-    <button>
+
+<form method="get">
+    <input type="search" name="search" value="{{ search }}">
+    <button type="submit">
         search
     </button>
 </form>
+
 <ol>
     {% for subject in subjects %}
         <li>
@@ -28,4 +32,7 @@
         </h4>
     {% endfor %}
 </ol>
+<form action="{% url 'create_subject' %}">
+    <button type="submit">Create Subject</button>
+</form>
 {% endblock %}
